@@ -1,0 +1,75 @@
+{
+  "_comment": "A(Zero-shot)와 B(Caption-only) 실험에서 동일하게 사용하는 프롬프트 세트. generic: 국악 지식 없이 쓴 일반 프롬프트(A용 참고), gugak: 국악 전문 캡션(B용). 같은 id끼리 짝을 이뤄 직접 비교 가능하게 구성.",
+  "prompts": [
+    {
+      "id": "daegeum_jungmori_01",
+      "instrument": "대금",
+      "jangdan": "중모리",
+      "generic_prompt": "traditional flute music, slow, calm",
+      "gugak_prompt": "solo daegeum performance, Korean traditional music, jungmori rhythm, slow tempo, expressive sigimsae, bright and lyrical mood"
+    },
+    {
+      "id": "gayageum_jajinmori_01",
+      "instrument": "가야금",
+      "jangdan": "자진모리",
+      "generic_prompt": "korean zither music, fast, energetic",
+      "gugak_prompt": "solo gayageum sanjo phrase, Korean plucked zither, jajinmori rhythm, fast tempo, rhythmic plucking, bright and lively mood"
+    },
+    {
+      "id": "haegeum_jungjungmori_01",
+      "instrument": "해금",
+      "jangdan": "중중모리",
+      "generic_prompt": "korean fiddle music, moderate tempo",
+      "gugak_prompt": "solo haegeum performance, Korean two-string fiddle, jungjungmori rhythm, moderate tempo, nasal timbre, expressive vibrato and sigimsae"
+    },
+    {
+      "id": "ajaeng_jinyangjo_01",
+      "instrument": "아쟁",
+      "jangdan": "진양조",
+      "generic_prompt": "deep string instrument, very slow, low pitch",
+      "gugak_prompt": "solo ajaeng sanjo phrase, Korean traditional bowed string instrument, jinyangjo rhythm, low register, deep resonant tone, slow expressive vibrato"
+    },
+    {
+      "id": "daegeum_jinyangjo_01",
+      "instrument": "대금",
+      "jangdan": "진양조",
+      "generic_prompt": "slow flute meditation music",
+      "gugak_prompt": "solo daegeum performance, Korean traditional bamboo flute, jinyangjo rhythm, very slow tempo, breathy timbre, deep sigimsae ornamentation"
+    },
+    {
+      "id": "gayageum_jinyangjo_01",
+      "instrument": "가야금",
+      "jangdan": "진양조",
+      "generic_prompt": "slow korean string music, meditative",
+      "gugak_prompt": "solo gayageum sanjo phrase, Korean plucked zither, jinyangjo rhythm, slow tempo, deep nonghyeon vibrato, contemplative mood"
+    },
+    {
+      "id": "haegeum_jajinmori_01",
+      "instrument": "해금",
+      "jangdan": "자진모리",
+      "generic_prompt": "fast korean fiddle music, energetic",
+      "gugak_prompt": "solo haegeum performance, Korean two-string fiddle, jajinmori rhythm, fast tempo, bright energetic mood, rapid ornamentation"
+    },
+    {
+      "id": "ajaeng_jungmori_01",
+      "instrument": "아쟁",
+      "jangdan": "중모리",
+      "generic_prompt": "low string instrument, moderate tempo",
+      "gugak_prompt": "solo ajaeng performance, Korean bowed string instrument, jungmori rhythm, moderate tempo, low resonant tone, expressive bowing"
+    },
+    {
+      "id": "gayageum_jungjungmori_01",
+      "instrument": "가야금",
+      "jangdan": "중중모리",
+      "generic_prompt": "korean plucked string, moderate groove",
+      "gugak_prompt": "solo gayageum sanjo phrase, Korean plucked zither, jungjungmori rhythm, moderate tempo, dance-like groove, playful ornamentation"
+    },
+    {
+      "id": "daegeum_jajinmori_01",
+      "instrument": "대금",
+      "jangdan": "자진모리",
+      "generic_prompt": "fast traditional flute music",
+      "gugak_prompt": "solo daegeum performance, Korean traditional bamboo flute, jajinmori rhythm, fast tempo, bright piercing tone, energetic mood"
+    }
+  ]
+}

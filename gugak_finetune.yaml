@@ -1,0 +1,74 @@
+# configs/gugak_finetune.yaml
+#
+# AudioCraft의 dora/hydra 설정 오버라이드 파일입니다.
+# audiocraft 레포를 클론한 뒤, 이 파일을 audiocraft/config/ 하위 dset/solver 구조에 맞게
+# 배치하거나 --config-dir 옵션으로 참조해서 사용하세요.
+#
+# 실행 예 (audiocraft 레포 루트에서):
+#   dora run solver=musicgen/musicgen_base_32khz \
+#     model/lm/model_scale=medium \
+#     continue_from=//pretrained/facebook/musicgen-medium \
+#     conditioner=text2music \
+#     dset=gugak \
+#     dset.train.num_workers=4 \
+#     dataset.batch_size=4 \
+#     optim.epochs=50 \
+#     +path_to_config=configs/gugak_finetune.yaml
+
+defaults:
+  - musicgen/musicgen_base_32khz
+  - _self_
+
+# ---- 데이터셋 ----
+# prepare_finetune_dataset.py 로 만든 egs 매니페스트를 가리킴
+dset:
+  train:
+    path: egs/gugak/train
+  valid:
+    path: egs/gugak/valid
+  evaluate:
+    path: egs/gugak/test
+  generate:
+    path: egs/gugak/test
+
+# ---- 사전학습 가중치에서 이어서 학습 (from scratch 아님) ----
+continue_from: "//pretrained/facebook/musicgen-medium"
+
+# ---- 학습 하이퍼파라미터 ----
+# RFP PoC 규모(학습 1,500건, ~6.25시간 분량)에 맞춘 보수적인 설정.
+# 데이터가 적으므로 전체 파라미터 재학습보다 낮은 lr + 짧은 epoch로 과적합 방지.
+optim:
+  epochs: 50
+  optimizer: adamw
+  lr: 1e-5
+  adam:
+    betas: [0.9, 0.95]
+    weight_decay: 0.1
+  updates_per_epoch: 200
+  ema:
+    use: true
+    decay: 0.99
+
+schedule:
+  lr_scheduler: cosine
+  cosine:
+    warmup: 500
+
+dataset:
+  batch_size: 4          # 16GB GPU 기준 medium 모델 권장값. OOM 시 2로 낮추고 gradient accumulation 고려
+  num_workers: 4
+  segment_duration: 15    # RFP 샘플 평균 길이와 통일
+
+# ---- 체크포인트 ----
+checkpoint:
+  save_every: 5
+  keep_last: 3
+
+# ---- 로깅 ----
+logging:
+  log_updates: 50
+  log_tensorboard: true
+
+# ---- 실행 규모 (PoC이므로 단일 GPU 가정, 리소스 있으면 조정) ----
+execute_only: null
+world_size: 1
