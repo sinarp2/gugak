@@ -1,0 +1,5 @@
+output/
+outputs/
+*.pyc
+__pycache__/
+egs/
